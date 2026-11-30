@@ -104,11 +104,11 @@ Last updated: 7 October 2026. Read this before changing anything. It's written s
 
 ## Live deployment (7 October 2026)
 
-- **Public address:** https://apartment07.up.railway.app
-- **Host:** Railway, project Apartment 07, production service apartment-07.
+- **Public address:** https://apartment07.vercel.app
+- **Hosts:** Vercel project `apartment07` for the site, Render web service `apartment07-server` for multiplayer.
 - **Deployment source:** [adityajain13231324-code/apartment-07](https://github.com/adityajain13231324-code/apartment-07), main branch. This Web-Games folder is a separate snapshot; edits here do not automatically deploy.
-- **Packaging:** one Docker service serves frontend assets, HTTP room endpoints and persistent WebSockets. Railway supplies PORT=8080 and the public domain targets 8080. Single origin; no separate frontend server URL is needed. One replica, health check /api/health and app sleeping disabled.
-- **Verified against the public deployment:** HTTPS page/artwork; four clients joining; shared inventory and mechanism ownership; late joining; disconnect/reconnect; all seven doors and the complete four-player reunion. The deployment repo's own copy of the engine tests (22 at the time; this folder's snapshot has 14) also passed. This does not establish first-time human pacing or all-browser testing.
+- **Packaging:** Vercel builds the Vite frontend with `VITE_SERVER_URL=https://apartment07-server.onrender.com`. The Render Docker service serves the HTTP room API and WebSockets on its injected `PORT`. Keep one instance because room state is in memory. The free service sleeps after 15 minutes idle; active WebSocket messages keep it running.
+- **Historical Railway verification (7 October 2026):** HTTPS page/artwork; four clients joining; shared inventory and mechanism ownership; late joining; disconnect/reconnect; all seven doors and the complete four-player reunion. The deployment repo's own copy of the engine tests (22 at the time; this folder's snapshot has 14) also passed. This does not establish first-time human pacing or all-browser testing.
 - **No Mum voice was added.** Audio remains procedural music, rain, thunder and effects.
 
 ## Planned or discussed, not built
@@ -124,7 +124,7 @@ Last updated: 7 October 2026. Read this before changing anything. It's written s
 - **Winning saves "Home Again" as your track.** `sound.set({ track: 'home' })` on the win screen also stores it as the saved preference.
 - **No Shift sprint in chat.** Movement keys are ignored while any text input is focused. This is deliberate.
 - **Server restarts end rooms.** Restarting the server clears all rooms, and it runs on a single instance only.
-- **Changes here don't reach the live game by themselves.** Railway deploys from the separate [apartment-07](https://github.com/adityajain13231324-code/apartment-07) repo, so a change made only in this folder (for example the PC/laptop-only banner) stays invisible on https://apartment07.up.railway.app until the same change is committed to that repo's `main`.
+- **Changes here don't reach the live game by themselves.** Vercel and Render deploy from the separate [apartment-07](https://github.com/adityajain13231324-code/apartment-07) repo. A change made only in this folder stays invisible on https://apartment07.vercel.app until it is committed to that repo's `main`.
 - **Dev-only test hook.** `window.a07` exposes the scene, state, room and sound for automated tests. It only exists in `vite dev` (`import.meta.env.DEV`) and isn't in production builds.
 
 ## Decisions and why

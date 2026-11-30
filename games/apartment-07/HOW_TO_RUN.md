@@ -2,14 +2,14 @@
 
 ## Play online
 
-**[Play Apartment 07](https://apartment07.up.railway.app)** — no installation or account required.
+**[Play Apartment 07](https://apartment07.vercel.app)** — no installation or account required.
 
 1. Click to come inside, customize your explorer and select **New apartment**.
 2. Create a room and share its invitation link or six-letter code with up to three friends.
 3. Friends open the same site and use **Join friends**, or follow the invite link.
 4. The host selects **Begin the story**. Solve the apartment together and have everyone walk through the opened entrance. Solo works too.
 
-The game runs on Railway, so the creator's laptop does not need to stay on. Sessions are held in server memory; a server restart or redeployment ends active games.
+The site runs on Vercel and multiplayer runs on Render. The free server may take about a minute to wake after 15 minutes idle. Rooms live in server memory, so a restart or redeployment ends active games.
 
 ## Local development
 
@@ -56,4 +56,4 @@ pnpm build            # production build: dist/ (client) and dist-server/ (serve
 
 ## Live hosting
 
-Friends can use https://apartment07.up.railway.app now. Localhost is only for development. The live frontend and WebSocket server run together on Railway; deployment changes come from the separate [apartment-07 repository](https://github.com/adityajain13231324-code/apartment-07). The public domain targets the service's current PORT, 8080. Keep one replica and deploy updates between games, because restarts clear active sessions.
+Friends can use https://apartment07.vercel.app now. Localhost is only for development. Vercel hosts the frontend; https://apartment07-server.onrender.com hosts the room API and WebSockets. Both deploy from the separate [apartment-07 repository](https://github.com/adityajain13231324-code/apartment-07). Vercel sets `VITE_SERVER_URL` to the Render URL. Keep one server instance and deploy updates between games, because restarts clear active sessions.
