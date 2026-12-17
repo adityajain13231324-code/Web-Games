@@ -85,3 +85,11 @@ The landing page for all six games, live at https://randomwebgames.vercel.app. I
 - Clip `media/tg.webm` (VP9, 12 s, about 1 MB) and poster `media/tg.jpg` were recorded from the live game (no mp4 version, like Sound Doodles).
 - `boot.js` no longer sends every machine with 4 or fewer CPU cores to the lightweight page (that made many desktops show the flat TV). Phones, narrow windows, reduced motion and data saver still do.
 - Game code copied to `games/tiny-gods`.
+
+## 18 December 2026: HUMANMON (channel 1, main game)
+
+- HUMANMON (https://humanmon.vercel.app) is CH 01: the first card (with a "Main game" pill), the TV's opening channel and the full-screen portal panel. Tiny Gods moved to the first reel panel (CH 02) and everything else down one.
+- Eight cards in two rows: `.guide` is now a 15-column grid, the three featured cards (HUMANMON, Tiny Gods, Ultimate Tic Tac Toe, which keeps its animated mini-board) span 5 and the other five span 3. Pixel Peek and Ultimate Tic Tac Toe swapped places (CH 04 and CH 03) so the featured cards come first; a card's position is its channel number.
+- The hero line no longer says "multiplayer", since HUMANMON is single-player.
+- HUMANMON's panel carries a fan-game note linking to its credits page (it is a free, unofficial fan project).
+- Clip `media/hm.webm` / `hm.mp4` (12.4 s) and poster `hm.jpg` were cut from the game's own recordings: title, Hopewell, tall grass, a battle, Goku's Kamehameha, Kogane at night, the Pagoda roof. Title font is VT323 (already loaded for the TV).
